@@ -1,0 +1,30 @@
+
+{% extends 'storageapp/base.html' %}
+{% load static %}
+{% block title %}Audit Log{% endblock %}
+{% block content %}
+<h3 class="mb-3">Audit Log</h3>
+
+<table class="table table-striped table-hover">
+  <thead>
+    <tr>
+      <th scope="col">Timestamp</th>
+      <th scope="col">Action</th>
+      <th scope="col">File</th>
+      <th scope="col">Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for l in logs %}
+      <tr>
+        <td>{{ l.timestamp|date:"Y-m-d H:i:s" }}</td>
+        <td>{{ l.action }}</td>
+        <td>{% if l.file %}{{ l.file.filename }}{% else %}-{% endif %}</td>
+        <td class="text-break small">{{ l.details }}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="4" class="text-center">No audit logs yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
